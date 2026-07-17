@@ -1,0 +1,1 @@
+This is my repository for my personal project game "Waypoint". This code is intended to be ran in the Godot Game Engine, and is written in GodoScript. This project contains code for AI movements, a player controled character, and a few small animations.
