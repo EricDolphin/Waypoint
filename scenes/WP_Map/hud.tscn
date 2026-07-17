@@ -1,0 +1,123 @@
+[gd_scene load_steps=5 format=3 uid="uid://dj2711m8bb3hv"]
+
+[ext_resource type="Script" path="res://scripts/WP_Map/Hud.gd" id="1_sf802"]
+[ext_resource type="Script" path="res://scripts/WP_Map/ProgressBar.gd" id="2_l6v8y"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tuhc8"]
+bg_color = Color(0.94902, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mki48"]
+bg_color = Color(0, 0.543663, 0.00503534, 1)
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("1_sf802")
+
+[node name="Time" type="Label" parent="."]
+offset_left = 987.121
+offset_top = 33.9411
+offset_right = 1027.12
+offset_bottom = 56.9411
+theme_override_font_sizes/font_size = 30
+text = "12 A.M"
+
+[node name="TimeTrack" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[node name="Button" type="Button" parent="."]
+modulate = Color(0.985483, 0.891118, 0, 1)
+offset_left = 19.0
+offset_top = 33.9411
+offset_right = 139.0
+offset_bottom = 83.9411
+theme_override_font_sizes/font_size = 30
+text = "Exit"
+
+[node name="Destinations" type="Label" parent="."]
+offset_left = 600.368
+offset_top = 33.6739
+offset_right = 946.368
+offset_bottom = 75.6739
+theme_override_font_sizes/font_size = 30
+text = "Destinations Reached: 0"
+
+[node name="Speed" type="Label" parent="."]
+offset_left = 413.055
+offset_top = 33.6739
+offset_right = 569.055
+offset_bottom = 75.6739
+theme_override_font_sizes/font_size = 30
+text = "Speed: 75"
+
+[node name="Status" type="Label" parent="."]
+offset_left = 170.802
+offset_top = 33.9411
+offset_right = 383.802
+offset_bottom = 75.9411
+theme_override_font_sizes/font_size = 30
+text = "Status: ROAM"
+
+[node name="Caught" type="Label" parent="."]
+offset_left = 480.416
+offset_top = 261.921
+offset_right = 684.416
+offset_bottom = 330.921
+theme_override_font_sizes/font_size = 50
+text = "CAUGHT"
+
+[node name="Restart" type="Timer" parent="."]
+wait_time = 5.0
+
+[node name="Night_End" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "Night Over"
+
+[node name="NightEnd" type="Timer" parent="."]
+wait_time = 3.0
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+custom_minimum_size = Vector2(0, 25)
+offset_left = 345.669
+offset_top = 595.12
+offset_right = 857.669
+offset_bottom = 622.12
+theme_override_styles/background = SubResource("StyleBoxFlat_tuhc8")
+theme_override_styles/fill = SubResource("StyleBoxFlat_mki48")
+value = 100.0
+show_percentage = false
+script = ExtResource("2_l6v8y")
+
+[node name="EnergyTickFast" type="Timer" parent="ProgressBar"]
+wait_time = 0.5
+
+[node name="EnergyTick" type="Timer" parent="ProgressBar"]
+wait_time = 0.5
+
+[node name="EnergyGain" type="Timer" parent="ProgressBar"]
+wait_time = 0.5
+
+[node name="QuickGain" type="Timer" parent="ProgressBar"]
+wait_time = 0.2
+
+[connection signal="change" from="." to="ProgressBar" method="_on_hud_change"]
+[connection signal="timeout" from="TimeTrack" to="." method="_on_time_track_timeout"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="Restart" to="." method="_on_restart_timeout"]
+[connection signal="timeout" from="NightEnd" to="." method="_on_night_end_timeout"]
+[connection signal="empty" from="ProgressBar" to="." method="_on_progress_bar_empty"]
+[connection signal="filled" from="ProgressBar" to="." method="_on_progress_bar_filled"]
+[connection signal="timeout" from="ProgressBar/EnergyTickFast" to="ProgressBar" method="_on_energy_tick_fast_timeout"]
+[connection signal="timeout" from="ProgressBar/EnergyTick" to="ProgressBar" method="_on_energy_tick_timeout"]
+[connection signal="timeout" from="ProgressBar/EnergyGain" to="ProgressBar" method="_on_energy_gain_timeout"]
+[connection signal="timeout" from="ProgressBar/QuickGain" to="ProgressBar" method="_on_quick_gain_timeout"]

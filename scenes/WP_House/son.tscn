@@ -1,0 +1,73 @@
+[gd_scene load_steps=8 format=3 uid="uid://btulg0x0c4al1"]
+
+[ext_resource type="Texture2D" uid="uid://bfkfcx8ri8jpy" path="res://icon.svg" id="1_8aj5c"]
+[ext_resource type="Script" path="res://scripts/WP_House/son.gd" id="1_r2yr5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_piya8"]
+size = Vector2(134.318, 135.153)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3txbx"]
+radius = 216.588
+
+[sub_resource type="Animation" id="Animation_i7ocj"]
+resource_name = "RESET"
+length = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.0862745, 0, 0.631373, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_3cbnc"]
+resource_name = "in_range"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 0, 0.631373, 1), Color(0.0862745, 0, 0.631373, 1), Color(1, 0, 0.631373, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_us7k0"]
+_data = {
+"RESET": SubResource("Animation_i7ocj"),
+"in_range": SubResource("Animation_3cbnc")
+}
+
+[node name="Son" type="CharacterBody2D"]
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_r2yr5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.0862745, 0, 0.631373, 1)
+texture = ExtResource("1_8aj5c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.294058, -0.122323)
+scale = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_piya8")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_3txbx")
+
+[node name="Animation" type="AnimationPlayer" parent="Area2D"]
+libraries = {
+"": SubResource("AnimationLibrary_us7k0")
+}
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

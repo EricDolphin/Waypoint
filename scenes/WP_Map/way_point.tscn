@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://bsmkvqsnncjrg"]
+
+[ext_resource type="Script" path="res://scripts/WP_Map/WayPoint.gd" id="1_vhd0s"]
+[ext_resource type="Texture2D" uid="uid://bfkfcx8ri8jpy" path="res://icon.svg" id="2_yrbkx"]
+
+[node name="WayPoint" type="CharacterBody2D"]
+script = ExtResource("1_vhd0s")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+self_modulate = Color(0.00784314, 0.0941176, 1, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_yrbkx")

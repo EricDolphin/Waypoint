@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://btulg0x0c4al1"]
+
+[ext_resource type="Texture2D" uid="uid://bfkfcx8ri8jpy" path="res://icon.svg" id="1_8aj5c"]
+[ext_resource type="Script" path="res://scripts/WP_House/son.gd" id="1_r2yr5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_piya8"]
+size = Vector2(134.318, 135.153)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3txbx"]
+radius = 216.588
+
+[node name="Son" type="CharacterBody2D"]
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_r2yr5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0, 0.631373, 1)
+texture = ExtResource("1_8aj5c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.294058, -0.122323)
+scale = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_piya8")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_3txbx")
+
+[node name="MoveTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="WalkTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]
+[connection signal="timeout" from="WalkTimer" to="." method="_on_walk_timer_timeout"]

@@ -1,0 +1,76 @@
+[gd_scene load_steps=8 format=3 uid="uid://bk3vpi5lmkave"]
+
+[ext_resource type="Texture2D" uid="uid://bfkfcx8ri8jpy" path="res://icon.svg" id="1_0jnk6"]
+[ext_resource type="Script" path="res://scripts/WP_House/computer.gd" id="1_ok4f3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ji2q5"]
+size = Vector2(213, 121.364)
+
+[sub_resource type="Animation" id="Animation_umjqn"]
+resource_name = "RESET"
+length = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hjo0p"]
+resource_name = "in_range"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 0.176471, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a0kd0"]
+_data = {
+"RESET": SubResource("Animation_umjqn"),
+"in_range": SubResource("Animation_hjo0p")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t0cw2"]
+size = Vector2(128.367, 131.199)
+
+[node name="Computer" type="Area2D"]
+scale = Vector2(0.5, 0.5)
+collision_layer = 8
+collision_mask = 16
+script = ExtResource("1_ok4f3")
+
+[node name="InteractSpace" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 127.318)
+shape = SubResource("RectangleShape2D_ji2q5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_0jnk6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_a0kd0")
+}
+
+[node name="Collision" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 16
+
+[node name="CollisionShape" type="CollisionShape2D" parent="Collision"]
+position = Vector2(-0.505112, -0.528069)
+shape = SubResource("RectangleShape2D_t0cw2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
