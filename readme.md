@@ -1,1 +1,3 @@
 This is my repository for my personal project game "Waypoint". This code is intended to be ran in the Godot Game Engine, and is written in GodoScript. This project contains code for AI movements, a player controled character, and a few small animations.
+
+Although the game is still in it's very early days, the plot of the game will revolve around a player character trying to balance the 2 parts of their life. Their social life, where they will need to take care of their family and social status within the community. As well as their work life, which they may or may not keep secret, and deal with the consiquences of either choice.
